@@ -1,0 +1,20 @@
+[package]
+name = "horizon-modpack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horizon-core = { workspace = true }
+horizon-crypto = { workspace = true }
+horizon-registry = { workspace = true }
+horizon-storage = { workspace = true }
+horizon-instances = { workspace = true }
+horizon-mods = { workspace = true }
+horizon-content = { workspace = true }
+horizon-downloader = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+zip = { workspace = true }
+tokio = { workspace = true }
+walkdir = { workspace = true }

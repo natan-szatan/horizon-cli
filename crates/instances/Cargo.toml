@@ -1,0 +1,23 @@
+[package]
+name = "horizon-instances"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horizon-core = { workspace = true }
+horizon-crypto = { workspace = true }
+horizon-registry = { workspace = true }
+horizon-storage = { workspace = true }
+horizon-downloader = { workspace = true }
+horizon-minecraft = { workspace = true }
+horizon-fabric = { workspace = true }
+horizon-logging = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tar = { workspace = true }
+zstd = { workspace = true }
+walkdir = { workspace = true }
+hex = { workspace = true }
+uuid = { workspace = true }

@@ -1,0 +1,21 @@
+[package]
+name = "horizon-supervisor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horizon-core = { workspace = true }
+horizon-crypto = { workspace = true }
+horizon-registry = { workspace = true }
+horizon-storage = { workspace = true }
+horizon-instances = { workspace = true }
+horizon-filesystem = { workspace = true }
+horizon-minecraft = { workspace = true }
+horizon-logging = { workspace = true }
+horizon-diagnostics = { workspace = true }
+horizon-ipc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+libc = { workspace = true }

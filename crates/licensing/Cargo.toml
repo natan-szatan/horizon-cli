@@ -1,0 +1,16 @@
+[package]
+name = "horizon-licensing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horizon-core = { workspace = true }
+horizon-crypto = { workspace = true }
+horizon-downloader = { workspace = true }
+reqwest = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+base64 = { workspace = true }
+uuid = { workspace = true }

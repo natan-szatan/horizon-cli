@@ -1,0 +1,47 @@
+{
+  "app-id": "org.horizon.Horizon",
+  "branch": "stable",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "24.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [],
+  "command": "horizon",
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--socket=pulseaudio",
+    "--device=all",
+    "--filesystem=home",
+    "--filesystem=/run/media:ro",
+    "--talk-name=org.freedesktop.secrets",
+    "--talk-name=org.freedesktop.Notifications",
+    "--env=HORIZON_FLATPAK=1"
+  ],
+  "modules": [
+    {
+      "name": "horizon",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm755 horizon /app/bin/horizon",
+        "install -Dm755 horizon-license-server /app/bin/horizon-license-server",
+        "install -d /app/share/doc/horizon",
+        "cp -r docs/. /app/share/doc/horizon/",
+        "install -m644 PROGRESS.md KNOWN_ISSUES.md README.md /app/share/doc/horizon/",
+        "install -Dm644 horizon.desktop /app/share/applications/org.horizon.Horizon.desktop",
+        "install -Dm644 horizon.png /app/share/icons/hicolor/256x256/apps/org.horizon.Horizon.png"
+      ],
+      "sources": [
+        { "type": "file", "path": "horizon" },
+        { "type": "file", "path": "horizon-license-server" },
+        { "type": "dir", "path": "docs" },
+        { "type": "file", "path": "PROGRESS.md" },
+        { "type": "file", "path": "KNOWN_ISSUES.md" },
+        { "type": "file", "path": "README.md" },
+        { "type": "file", "path": "horizon.desktop" },
+        { "type": "file", "path": "horizon.png" }
+      ]
+    }
+  ]
+}

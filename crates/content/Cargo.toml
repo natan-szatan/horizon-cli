@@ -1,0 +1,17 @@
+[package]
+name = "horizon-content"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+horizon-core = { workspace = true }
+horizon-crypto = { workspace = true }
+horizon-registry = { workspace = true }
+horizon-storage = { workspace = true }
+horizon-instances = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+zip = { workspace = true }
+walkdir = { workspace = true }
+flate2 = { workspace = true }

@@ -1,0 +1,7 @@
+/target/
+/dist/
+/evidence/
+/packaging/**/.build/
+/packaging/**/.cache/
+*.tar.gz
+*.AppImage

@@ -1,0 +1,181 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/crypto",
+    "crates/registry",
+    "crates/storage",
+    "crates/filesystem",
+    "crates/downloader",
+    "crates/minecraft",
+    "crates/fabric",
+    "crates/logging",
+    "crates/instances",
+    "crates/content",
+    "crates/mods",
+    "crates/auth",
+    "crates/ipc",
+    "crates/supervisor",
+    "crates/licensing",
+    "crates/license-server",
+    "crates/updater",
+    "crates/cli",
+    "crates/modpack",
+    "crates/diagnostics",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Proprietary"
+rust-version = "1.80"
+authors = ["HORIZON"]
+
+[workspace.dependencies]
+horizon-core = { path = "crates/core" }
+horizon-crypto = { path = "crates/crypto" }
+horizon-registry = { path = "crates/registry" }
+horizon-storage = { path = "crates/storage" }
+horizon-filesystem = { path = "crates/filesystem" }
+horizon-downloader = { path = "crates/downloader" }
+horizon-minecraft = { path = "crates/minecraft" }
+horizon-fabric = { path = "crates/fabric" }
+horizon-logging = { path = "crates/logging" }
+horizon-instances = { path = "crates/instances" }
+horizon-content = { path = "crates/content" }
+horizon-mods = { path = "crates/mods" }
+horizon-auth = { path = "crates/auth" }
+horizon-ipc = { path = "crates/ipc" }
+horizon-supervisor = { path = "crates/supervisor" }
+horizon-licensing = { path = "crates/licensing" }
+horizon-license-server = { path = "crates/license-server" }
+horizon-updater = { path = "crates/updater" }
+horizon-cli = { path = "crates/cli" }
+horizon-modpack = { path = "crates/modpack" }
+horizon-diagnostics = { path = "crates/diagnostics" }
+
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+clap = { version = "4", features = ["derive", "env"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+chacha20poly1305 = { version = "0.10", features = ["std"] }
+argon2 = "0.5"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+sha1 = "0.10"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+zeroize = { version = "1", features = ["derive"] }
+zstd = "0.13"
+fuser = { version = "0.14", default-features = false, features = ["abi-7-31"] }
+libc = "0.2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "blocking"] }
+futures-util = "0.3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = "0.4"
+tempfile = "3"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+walkdir = "2"
+regex = "1"
+url = "2"
+tiny_http = "0.12"
+hmac = "0.12"
+flate2 = "1"
+
+[package]
+name = "horizon-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+horizon-core = { workspace = true }
+horizon-crypto = { workspace = true }
+horizon-registry = { workspace = true }
+horizon-storage = { workspace = true }
+horizon-filesystem = { workspace = true }
+horizon-downloader = { workspace = true }
+horizon-minecraft = { workspace = true }
+horizon-fabric = { workspace = true }
+horizon-instances = { workspace = true }
+horizon-content = { workspace = true }
+horizon-mods = { workspace = true }
+horizon-modpack = { workspace = true }
+horizon-auth = { workspace = true }
+horizon-logging = { workspace = true }
+horizon-diagnostics = { workspace = true }
+horizon-ipc = { workspace = true }
+horizon-supervisor = { workspace = true }
+horizon-licensing = { workspace = true }
+horizon-license-server = { workspace = true }
+horizon-updater = { workspace = true }
+tempfile = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+libc = { workspace = true }
+tokio = { workspace = true }
+tiny_http = { workspace = true }
+reqwest = { workspace = true }
+base64 = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+zip = { workspace = true }
+hmac = { workspace = true }
+walkdir = { workspace = true }
+url = { workspace = true }
+tar = { workspace = true }
+flate2 = { workspace = true }
+
+[[test]]
+name = "distributed_instance"
+path = "tests/storage/distributed_instance.rs"
+
+[[test]]
+name = "vfs"
+path = "tests/storage/vfs.rs"
+
+[[test]]
+name = "crypto_hlog"
+path = "tests/security/crypto_hlog.rs"
+
+[[test]]
+name = "archive_security"
+path = "tests/security/archive_security.rs"
+
+[[test]]
+name = "licensing_update"
+path = "tests/integration/licensing_update.rs"
+
+[[test]]
+name = "auth_flow"
+path = "tests/integration/auth_flow.rs"
+
+[[test]]
+name = "mock_install"
+path = "tests/integration/mock_install.rs"
+
+[[test]]
+name = "modpack_roundtrip"
+path = "tests/integration/modpack_roundtrip.rs"
+
+[[test]]
+name = "mods_compat"
+path = "tests/compatibility/mods_compat.rs"
+
+[[test]]
+name = "cli_e2e"
+path = "tests/integration/cli_e2e.rs"
+
+[[test]]
+name = "real_env_seed"
+path = "tests/integration/real_env_seed.rs"
+
+[[test]]
+name = "real_auth_probe"
+path = "tests/integration/real_auth_probe.rs"
